@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book an Appointment | My Comfy Couch Counseling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Caveat:wght@400;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sage: #6a8f5e;
+      --sage-light: #96b88a;
+      --sage-pale: #c8d9c2;
+      --sage-dark: #3e5c34;
+      --lavender: #ece9f4;
+      --cream: #f8f6f1;
+      --warm-white: #fdfcf9;
+      --charcoal: #18181a;
+      --ink: #0e0e10;
+      --warm-gray: #6a6a6a;
+      --mid-gray: #9a9a9a;
+      --white: #ffffff;
+      --border: rgba(106,143,94,0.18);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--charcoal);
+      background: var(--warm-white);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:200;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:20px;
+      padding:14px clamp(20px, 4vw, 56px);
+      background:rgba(253,252,249,0.95);
+      backdrop-filter:blur(18px);
+      box-shadow:0 1px 0 var(--border);
+    }
+    .nav-logo {
+      font-family:'Cormorant Garamond', serif;
+      font-size:clamp(0.85rem, 2vw, 1rem); font-weight:600;
+      color:var(--sage-dark); line-height:1.3;
+      letter-spacing:0.01em; transition:color 0.4s; text-decoration:none;
+      flex-shrink:0;
+    }
+    .nav-links {
+      display:flex; gap:clamp(14px, 2.5vw, 36px);
+      list-style:none; align-items:center;
+      flex:1; justify-content:flex-end; min-width:0; flex-wrap:nowrap;
+    }
+    .nav-links a {
+      text-decoration:none; font-size:0.78rem; font-weight:400;
+      letter-spacing:0.12em; text-transform:uppercase;
+      color:var(--warm-gray); position:relative; transition:color 0.3s;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-3px; left:0; right:0;
+      height:1px; background:currentColor;
+      transform:scaleX(0); transform-origin:right;
+      transition:transform 0.3s ease;
+    }
+    .nav-links a:hover::after { transform:scaleX(1); transform-origin:left; }
+    .nav-cta {
+      background:var(--charcoal) !important; color:var(--white) !important;
+      padding:10px clamp(14px, 2vw, 26px) !important; border-radius:2px;
+      letter-spacing:0.08em !important; font-weight:500 !important;
+      white-space:nowrap; flex-shrink:0;
+    }
+    .nav-cta::after { display:none !important; }
+    .nav-cta:hover { background:var(--sage-dark) !important; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { width:22px; height:1.5px; background:var(--charcoal); transition:0.3s; }
+
+    /* BOOKING HERO (Dark inviting + cursor-reactive glow) */
+    .page-header {
+      --mx: 50%;
+      --my: 50%;
+      --glow-opacity: 0.18;
+      position: relative;
+      overflow: hidden;
+      padding: 156px 56px 76px;
+      background: linear-gradient(155deg, #161d15 0%, #191a18 52%, #201c18 100%);
+      border-bottom: 1px solid rgba(150,184,138,0.22);
+      text-align: center;
+    }
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--glow-opacity);
+      transition: opacity 0.6s ease;
+      background: radial-gradient(
+        420px circle at var(--mx) var(--my),
+        rgba(150, 184, 138, 0.42),
+        rgba(202, 188, 154, 0.18) 42%,
+        transparent 76%
+      );
+    }
+    .page-header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .page-eyebrow {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.08;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .page-header h1 em {
+      font-style: italic;
+      color: var(--sage-light);
+    }
+    .page-header p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.03em;
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-glow { display: none; }
+    }
+
+    /* MAIN CONTENT & BUTTONS */
+    .main-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 80px 56px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      max-width: 520px;
+    }
+    .action-btn {
+      display: block;
+      width: 100%;
+      padding: 20px 28px;
+      text-align: center;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      background-color: var(--sage);
+      border: 1px solid var(--sage);
+      border-radius: 4px;
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+    }
+    .action-btn:hover {
+      background-color: var(--sage-dark);
+      border-color: var(--sage-dark);
+      transform: translateY(-2px);
+    }
+    .action-btn.secondary {
+      background-color: transparent;
+      color: var(--charcoal);
+      border-color: var(--charcoal);
+    }
+    .action-btn.secondary:hover {
+      background-color: var(--charcoal);
+      color: var(--white);
+    }
+
+    /* FOOTER */
+    footer { background:var(--ink); color:rgba(255,255,255,0.5); padding:72px 0 40px; }
+    .container { max-width:1080px; margin:0 auto; padding:0 56px; }
+    .footer-top {
+      display:flex; justify-content:space-between; align-items:flex-start;
+      margin-bottom:60px; padding-bottom:60px; border-bottom:1px solid rgba(255,255,255,0.07);
+    }
+    .footer-brand { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:400; color:var(--white); line-height:1.3; max-width:280px; }
+    .footer-brand small { display:block; font-size:0.78rem; font-family:'DM Sans',sans-serif; color:var(--sage-light); letter-spacing:0.08em; margin-top:10px; font-style:normal; }
+    .footer-cols { display:flex; gap:72px; }
+    .footer-col h4 { color:rgba(255,255,255,0.28); font-size:0.67rem; text-transform:uppercase; letter-spacing:0.18em; margin-bottom:18px; font-weight:400; }
+    .footer-col p, .footer-col a { font-size:0.86rem; line-height:2; color:rgba(255,255,255,0.48); text-decoration:none; display:block; transition:color 0.2s; }
+    .footer-col a:hover { color:var(--sage-light); }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; color:rgba(255,255,255,0.22); }
+
+    @media (max-width:1100px) {
+      .nav-links a { font-size:0.72rem; letter-spacing:0.1em; }
+    }
+    @media (max-width:900px) {
+      .main-container, .page-header { padding-left: 28px; padding-right: 28px; }
+      nav { padding: 14px 24px; flex-wrap:wrap; }
+      .nav-links {
+        display:none; flex:1 1 100%; flex-direction:column; align-items:stretch;
+        order:3; gap:0; padding:0;
+      }
+      .nav-links.open {
+        display:flex; position:absolute;
+        top:100%; left:0; right:0; background:var(--warm-white);
+        padding:20px 24px 24px; border-top:1px solid var(--border); gap:4px;
+        box-shadow:0 12px 24px rgba(14,14,16,0.06);
+      }
+      .nav-links.open li { width:100%; }
+      .nav-links.open a {
+        display:block; color:var(--warm-gray); font-size:0.88rem;
+        padding:12px 0; letter-spacing:0.1em;
+      }
+      .nav-links.open .nav-cta {
+        margin-top:8px; padding:14px 20px !important; text-align:center;
+        align-self:stretch;
+      }
+      .hamburger { display:flex; margin-left:auto; }
+      .footer-top { flex-direction:column; gap:40px; }
+      .footer-cols { flex-direction:column; gap:32px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">My Comfy Couch<br>Counseling</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#about-intro">About</a></li>
+    <li><a href="index.html#about-me">Meet Amy</a></li>
+    <li><a href="disclosure.html">Disclosure Statement</a></li>
+    <li><a href="crisis.html">Crisis Management</a></li>
+    <li><a href="booking.html">Booking</a></li>
+    <li><a href="index.html" class="nav-cta">Back to Home</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<header class="page-header" id="pageHeader">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="page-header-inner">
+    <span class="page-eyebrow">Schedule a Session</span>
+    <h1>Have a <em>Seat</em></h1>
+    <p>Click the button below that corresponds to your insurance provider to get started.</p>
+  </div>
+</header>
+
+<main class="main-container">
+  <div class="button-group">
+    <a href="https://care.headway.co/providers/mary-amy-cooper" class="action-btn" target="_blank" rel="noopener noreferrer">For the following insurance providers: Aetna, Cigna, and Blue Cross Blue Shield</a>
+    <a href="https://amy-cooper.clientsecure.me/" class="action-btn" target="_blank" rel="noopener noreferrer">For the following insurance providers: Medicaid of NC, United Healthcare, and Aetna</a>
+  </div>
+  <div class="button-group">
+    <a href="mailto:amycooper@mycomfycouchcounseling.com" class="action-btn secondary">Have Medicare? Email Amy</a>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        My Comfy Couch<br>Counseling, PLLC
+        <small>A soft place for hard conversations</small>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Location</h4>
+          <p>333 East Main Street, Suite 100-C</p>
+          <p>Lincolnton, NC 28092</p>
+          <p style="margin-top:10px; color:rgba(255,255,255,0.28);"><a href="https://llr.sc.gov/TeleHealth/Counselor.html" target="_blank" rel="noopener noreferrer">Telehealth available statewide in SC</a></p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="tel:9803894291">(980) 389-4291</a>
+          <a href="tel:9803019484">Fax: (980) 301-9484</a>
+          <a href="mailto:amycooper@mycomfycouchcounseling.com">amycooper@mycomfycouchcounseling.com</a>
+          <a href="https://mycomfycouchcounseling.com" target="_blank" rel="noopener noreferrer">mycomfycouchcounseling.com</a>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="index.html#about-intro">About</a>
+          <a href="index.html#about-me">Meet Amy</a>
+          <a href="booking.html">Book Appointment</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 My Comfy Couch Counseling, PLLC. All rights reserved.</span>
+      <span>Lincolnton, NC</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* MOBILE NAV */
+  function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) document.getElementById('navLinks').classList.remove('open');
+  }, { passive: true });
+
+  /* HERO CURSOR GLOW (with brief afterglow) */
+  (function () {
+    const header = document.getElementById('pageHeader');
+    if (!header || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let targetX = 50, targetY = 50;
+    let curX = 50, curY = 50;
+    let rafId = null;
+    let fadeTimer = null;
+
+    function updateGlow(clientX, clientY) {
+      const rect = header.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      targetX = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+      targetY = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+      header.style.setProperty('--glow-opacity', '1');
+
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => {
+        header.style.setProperty('--glow-opacity', '0.22');
+      }, 900);
+
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    function tick() {
+      curX += (targetX - curX) * 0.16;
+      curY += (targetY - curY) * 0.16;
+      header.style.setProperty('--mx', curX.toFixed(2) + '%');
+      header.style.setProperty('--my', curY.toFixed(2) + '%');
+
+      if (Math.abs(targetX - curX) > 0.08 || Math.abs(targetY - curY) > 0.08) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    header.addEventListener('pointermove', (e) => updateGlow(e.clientX, e.clientY), { passive: true });
+    header.addEventListener('pointerenter', (e) => updateGlow(e.clientX, e.clientY), { passive: true });
+    header.addEventListener('pointerleave', () => {
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => {
+        header.style.setProperty('--glow-opacity', '0.12');
+      }, 450);
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>

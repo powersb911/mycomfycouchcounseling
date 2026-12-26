@@ -77,29 +77,79 @@
     .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
     .hamburger span { width:22px; height:1.5px; background:var(--charcoal); transition:0.3s; }
 
-    /* DISCLOSURE CONTENT */
+    /* DISCLOSURE HERO (Dark editorial + cursor-reactive glow) */
     .page-header {
-      padding: 160px 56px 60px;
-      background: var(--lavender);
-      text-align: center;
+      --mx: 50%;
+      --my: 50%;
+      --glow-opacity: 0.18;
+      position: relative;
+      overflow: hidden;
+      padding: 156px 56px 72px;
+      background: linear-gradient(155deg, #121914 0%, #18181a 55%, #1d1926 100%);
+      border-bottom: 1px solid rgba(150,184,138,0.22);
+    }
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--glow-opacity);
+      transition: opacity 0.6s ease;
+      background: radial-gradient(
+        420px circle at var(--mx) var(--my),
+        rgba(150, 184, 138, 0.45),
+        rgba(122, 165, 118, 0.22) 38%,
+        rgba(140, 126, 178, 0.12) 60%,
+        transparent 78%
+      );
+    }
+    .page-header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: left;
+      border-left: 3px solid var(--sage-light);
+      padding-left: 28px;
+    }
+    .page-eyebrow {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+      margin-bottom: 14px;
+      font-weight: 500;
     }
     .page-header h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-size: clamp(2.4rem, 4.8vw, 3.75rem);
       font-weight: 300;
-      color: var(--charcoal);
-      margin-bottom: 16px;
+      line-height: 1.08;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .page-header h1 em {
+      font-style: italic;
+      color: var(--sage-light);
     }
     .page-header p {
-      font-size: 0.9rem;
-      color: var(--warm-gray);
-      letter-spacing: 0.05em;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.75);
+      max-width: 620px;
+      font-weight: 300;
     }
-    
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-glow { display: none; }
+    }
+
+    /* DISCLOSURE CONTENT */
     .disclosure-container {
       max-width: 860px;
       margin: 0 auto;
-      padding: 80px 56px;
+      padding: 72px 56px 88px;
     }
     .disclosure-content h2 {
       font-family: 'Cormorant Garamond', serif;
@@ -142,7 +192,7 @@
       border: 1px solid var(--sage-pale);
       margin-bottom: 40px;
     }
-    
+
     /* TABLE STYLING */
     .table-responsive {
       overflow-x: auto;
@@ -168,47 +218,6 @@
     td { color: var(--warm-gray); }
     tr:nth-child(even) { background: var(--warm-white); }
 
-    /* SIGNATURE BLOCK */
-    .signature-block {
-      margin-top: 64px;
-      padding-top: 40px;
-      border-top: 2px solid var(--cream);
-    }
-    .signature-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 32px;
-      gap: 24px;
-    }
-    .sig-line {
-      flex: 1;
-      border-bottom: 1px solid var(--charcoal);
-      position: relative;
-    }
-    .sig-line span {
-      position: absolute;
-      top: 10px;
-      left: 0;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--mid-gray);
-    }
-    .date-line {
-      width: 180px;
-      border-bottom: 1px solid var(--charcoal);
-      position: relative;
-    }
-    .date-line span {
-      position: absolute;
-      top: 10px;
-      left: 0;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--mid-gray);
-    }
-
     /* FOOTER */
     footer { background:var(--ink); color:rgba(255,255,255,0.5); padding:72px 0 40px; }
     .container { max-width:1080px; margin:0 auto; padding:0 56px; }
@@ -229,6 +238,7 @@
     }
     @media (max-width:900px) {
       .disclosure-container, .page-header { padding-left: 28px; padding-right: 28px; }
+      .page-header-inner { padding-left: 20px; }
       nav { padding: 14px 24px; flex-wrap:wrap; }
       .nav-links {
         display:none; flex:1 1 100%; flex-direction:column; align-items:stretch;
@@ -250,7 +260,6 @@
         align-self:stretch;
       }
       .hamburger { display:flex; margin-left:auto; }
-      .signature-row { flex-direction: column; gap: 40px; }
       .footer-top { flex-direction:column; gap:40px; }
       .footer-cols { flex-direction:column; gap:32px; }
     }
@@ -259,34 +268,40 @@
 <body>
 
 <nav id="navbar">
-    <a href="index.html" class="nav-logo">My Comfy Couch<br>Counseling</a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html#about-intro">About</a></li>
-      <li><a href="index.html#about-me">Meet Amy</a></li>
-      <li><a href="disclosure.html">Disclosure Statement</a></li>
-      <li><a href="crisis.html">Crisis Management</a></li>
-      <li><a href="index.html" class="nav-cta">Back to Home</a></li>
-    </ul>
-    <div class="hamburger" id="hamburger" onclick="toggleNav()">
-      <span></span><span></span><span></span>
-    </div>
-  </nav>
+  <a href="index.html" class="nav-logo">My Comfy Couch<br>Counseling</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#about-intro">About</a></li>
+    <li><a href="index.html#about-me">Meet Amy</a></li>
+    <li><a href="disclosure.html">Disclosure Statement</a></li>
+    <li><a href="crisis.html">Crisis Management</a></li>
+    <li><a href="booking.html">Booking</a></li>
+    <li><a href="index.html" class="nav-cta">Back to Home</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
 
-<header class="page-header">
-  <h1>LCMHC Professional Disclosure Statement</h1>
-  <p>Please review this document to understand my background, counseling approaches, and your rights.</p>
+<header class="page-header" id="pageHeader">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="page-header-inner">
+    <span class="page-eyebrow">North Carolina Practice Transparency</span>
+    <h1>LCMHC Professional <em>Disclosure</em> Statement</h1>
+    <p>Please review this document to understand my background, counseling approaches, fees, and your rights as a client.</p>
+  </div>
 </header>
 
 <main class="disclosure-container">
   <div class="disclosure-content">
-    
+
     <div class="contact-card">
       <h3>Mary Amy L. Cooper, MA, LCAS, LCMHC, NCC, CSI</h3>
       <p>
         <strong>My Comfy Couch Counseling, PLLC</strong><br>
-        1422 East Main Street, PMB 126, Lincolnton, NC 28092<br>
+        333 East Main Street, Suite 100-C<br>
         Office: 980-389-4291<br>
-        amycooper@mycomfycouchcounseling.com      </p>
+        amycooper@mycomfycouchcounseling.com
+      </p>
     </div>
 
     <p>Welcome, and thank you for allowing me to take part in your counseling process. This statement will inform you of my background, counseling approaches, and your rights. This document is mandated by both North Carolina Administrative Codes Rule .0204 of Chapter 53, Title 21 and the LPC Act Section 90343. If you have any questions, please feel free to discuss them with me at any time.</p>
@@ -305,7 +320,7 @@
 
     <h2>Counseling Background</h2>
     <p>I define the role of a professional counselor as someone who helps the client become the most positive form of themself through facilitating awareness within the client. My therapeutic approach has a holistic framework. My natural interaction is grounded in a Person-centered/Humanistic approach. However, I often use a non-directive Cognitive Behavioral method during my individual and group sessions. I believe the client can begin to materialize new internal and external resources to become a healthier individual by setting achievable goals and effective strategies while utilizing the gifts and talents the client possesses.</p>
-    
+
     <p>My counseling services address concerns or issues including, but not limited to:</p>
     <ul>
       <li>Alcohol and substance use</li>
@@ -321,11 +336,11 @@
 
     <h2>Session Fees and Length of Service</h2>
     <p>Appointments will ordinarily be 50 minutes in duration, once per week at a time we agree on, although some sessions may be more or less frequent as needed. The time scheduled for your appointment is assigned to you and you alone. If you need to cancel or reschedule a session, I ask that you provide me with 24 hours’ notice. In addition, you are responsible for coming to your session on time. If you are late, your session will end at the scheduled time. Please understand that if you are beyond 10 minutes late, you will be asked to reschedule.</p>
-    <p><strong>Cancellation & No-Show Policy:</strong> Clients using private insurance or private pay will be charged a $50.00 fee for any "no-show" or appointment cancelled with less than 24 hours' notice. Please note that insurance companies do not typically reimburse for missed appointments; therefore, this fee is the sole responsibility of the client.</p>
+    <p><strong>Cancellation &amp; No-Show Policy:</strong> Clients using private insurance or private pay will be charged a $50.00 fee for any "no-show" or appointment cancelled with less than 24 hours' notice. Please note that insurance companies do not typically reimburse for missed appointments; therefore, this fee is the sole responsibility of the client.</p>
 
     <h3>Fee Schedule</h3>
     <p>The standard fee for a session is $125.00. Sliding scale fees are offered based on gross annual income and family size according to the chart below.</p>
-    
+
     <div class="table-responsive">
       <table>
         <thead>
@@ -396,7 +411,7 @@
       Phone: 844-622-3572 or 336-217-6007<br>
       Fax: 336-217-9450<br>
       E-mail: Complaints@ncblcmhc.org</li>
-      
+
       <li style="margin-top: 16px;"><strong>North Carolina Addictions Specialist Professional Practice Board</strong><br>
       P.O. Box 10126 Raleigh, NC 27605<br>
       Ethical complaint form: https://www.ncsappb.org/ethical-complaint-form/</li>
@@ -415,15 +430,22 @@
       <div class="footer-cols">
         <div class="footer-col">
           <h4>Location</h4>
-          <p>1422 East Main Street, PMB 126</p>
+          <p>333 East Main Street, Suite 100-C</p>
           <p>Lincolnton, NC 28092</p>
-          <p style="margin-top:10px; color:rgba(255,255,255,0.28);">Telehealth available statewide in NC</p>
+          <p style="margin-top:10px; color:rgba(255,255,255,0.28);"><a href="https://llr.sc.gov/TeleHealth/Counselor.html" target="_blank" rel="noopener noreferrer">Telehealth available statewide in SC</a></p>
         </div>
         <div class="footer-col">
           <h4>Contact</h4>
           <a href="tel:9803894291">(980) 389-4291</a>
+          <a href="tel:9803019484">Fax: (980) 301-9484</a>
           <a href="mailto:amycooper@mycomfycouchcounseling.com">amycooper@mycomfycouchcounseling.com</a>
-          <a href="https://mycomfycouchcounseling.com" target="_blank">mycomfycouchcounseling.com</a>
+          <a href="https://mycomfycouchcounseling.com" target="_blank" rel="noopener noreferrer">mycomfycouchcounseling.com</a>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="index.html#about-intro">About</a>
+          <a href="index.html#about-me">Meet Amy</a>
+          <a href="booking.html">Book Appointment</a>
         </div>
       </div>
     </div>
@@ -440,6 +462,54 @@
   window.addEventListener('resize', () => {
     if (window.innerWidth > 900) document.getElementById('navLinks').classList.remove('open');
   }, { passive: true });
+
+  /* HERO CURSOR GLOW (with brief afterglow) */
+  (function () {
+    const header = document.getElementById('pageHeader');
+    if (!header || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let targetX = 50, targetY = 50;
+    let curX = 50, curY = 50;
+    let rafId = null;
+    let fadeTimer = null;
+
+    function updateGlow(clientX, clientY) {
+      const rect = header.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      targetX = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+      targetY = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+      header.style.setProperty('--glow-opacity', '1');
+
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => {
+        header.style.setProperty('--glow-opacity', '0.22');
+      }, 900);
+
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    function tick() {
+      curX += (targetX - curX) * 0.16;
+      curY += (targetY - curY) * 0.16;
+      header.style.setProperty('--mx', curX.toFixed(2) + '%');
+      header.style.setProperty('--my', curY.toFixed(2) + '%');
+
+      if (Math.abs(targetX - curX) > 0.08 || Math.abs(targetY - curY) > 0.08) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    header.addEventListener('pointermove', (e) => updateGlow(e.clientX, e.clientY), { passive: true });
+    header.addEventListener('pointerenter', (e) => updateGlow(e.clientX, e.clientY), { passive: true });
+    header.addEventListener('pointerleave', () => {
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => {
+        header.style.setProperty('--glow-opacity', '0.12');
+      }, 450);
+    }, { passive: true });
+  })();
 </script>
 </body>
 </html>
